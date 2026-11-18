@@ -1,8 +1,6 @@
 name: 🎮 Firmware Auto Downloader
 
 on:
-  schedule:
-    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       download_all_missing:
@@ -414,7 +412,6 @@ jobs:
               rm -f json_updated.flag
             fi
 
-            # Détermination exacte du Raw Value pour cette version
             VER_RAW_FROM_LOG=$(grep "Firmware Version Raw:" script_output.log 2>/dev/null | tail -n 1 | awk '{print $NF}')
             if [ -n "$VER_RAW_FROM_LOG" ] && [ "$VER_RAW_FROM_LOG" -gt 0 ] 2>/dev/null; then
               REAL_RAW_VAL="$VER_RAW_FROM_LOG"
